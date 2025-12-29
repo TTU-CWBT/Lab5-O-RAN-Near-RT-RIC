@@ -28,7 +28,7 @@
 
 此次實驗環境使用實體主機與虛擬機皆可，只是需要注意的是ubuntu需要使用**20.04**的版本，與之前的不同，再請同學們注意！
 
-| 電腦選擇    | 實體幾、虛擬機皆可 |
+| 電腦選擇    | 實體機、虛擬機皆可 |
 | ----------- | ------------------ |
 | Ubuntu      | 20.04              |
 | Near RT-RIC | i-release          | 
@@ -111,9 +111,10 @@ chmod 777 install_kong.sh
 chmod 777 install_RIC.sh
 ```
 提權成功後會看到權限列表長這樣
-![image](https://hackmd.io/_uploads/r1M5NjkNWe.png)
+![image](https://hackmd.io/_uploads/Hkh9-fl4be.png)
 
-4. 執行三個shell scripts來安裝與部署需要的pods
+
+4. 執行三個shell scripts來安裝與部署需要的pods    
 :warning: 請先檢查`./install_k8s_and_helm.sh`中的IP使否與你現在電腦的IP相同，若不相同請自行修改！不然會安裝失敗！
 >可以透過`ip a`的指令查看本機的IP
 ![image](https://hackmd.io/_uploads/SkVyxbe4-l.png)
@@ -135,7 +136,7 @@ watch kubectl get pod -A -o wide
 
 若`watch kubectl get pod -A -o wide`結果一切正常就請略過第五步
 
-5. ~~安裝O-RAN Near RT RIC失敗~~
+5. ~~安裝O-RAN Near RT RIC失敗~~    
 如果在執行第四步時安裝失敗，會需要解除安O-RAN Near RT RIC指令並重新部署O-RAN Near RT RIC指令（希望大家不會執行到這步）
 - 解除 O-RAN Near RT RIC 指令
 ``` shell=1
@@ -173,6 +174,10 @@ dms_cli health
 
 ### 6-4 xApp檔案修改
 因為每個人在部署RIC時，不同的pod都會分配不同到IP，所以需要找到一下ric-app-A3handover中的dockerfile，並修改檔案中`ENV SUBMGR`的IP成自己的，而如何找到自己的submgr，則可以透過先前的`watch kubectl get pod -A -o wide`來查看
+>![image](https://hackmd.io/_uploads/B1pWZMlEWg.png)
+>![image](https://hackmd.io/_uploads/HJL8bzlEWl.png)
+
+
 
 ### 6-5 RIC、Emulator和xApp連線
 0. 在這個步驟中，會需要先開三個terminal，並透過以下指令進入路徑（記住！是三個terminal都需要）
@@ -180,7 +185,7 @@ dms_cli health
 sudo -i
 cd /home/<your username>/Desktop
 ```
-1. 先在第三個terminal執行以下指令
+1. 先在第三個terminal執行以下指令    
 :warning: 請注意最後一個curl的指令，在`http://<appmgr IP>:8080/ric/v1/register`的*appmgr*中，也需要透過`watch kubectl get pod -A -o wide`來查看自己的IP。
 例：`http://10.244.0.11:8080/ric/v1/register`
 ``` shell=1 
@@ -221,13 +226,13 @@ sudo chown $(id -u):$(id -g) ~/.kube/config
 //第三個 terminal 執行 
 dms_cli install hw-python 1.0.1 ricxapp
 ```
-如果看到以下畫面就是有判斷成功！
+如果看到以下畫面就是有判斷成功！    
 :warning: 成功時請務必要截圖！
 - 一號終端機會顯示適合當下的情境與是否要做handover
 ![image](https://hackmd.io/_uploads/SJ1LA91V-g.png)
 - 透過二號終端機紅色框框的E2 Setup的狀態來判斷Emulator是否有正常運作，黃色框框的RIC Subscription的狀態來判斷xApp是否有正常運作
 ![success](https://hackmd.io/_uploads/r18m1jyEZg.png)
-- 三號終端機會顯示OK
+- 三號終端機會顯示OK    
 ![image](https://hackmd.io/_uploads/rk25ks14Zl.png)
 
 5. 清除ricxapp
